@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>字根拆字</title>
+<meta name="description" content="100 個常用字根，依動作主題分組，例字取自學測 L4–6 詞彙並拆成字首、字根、字尾。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* 積木拆字：字首藍、字根紅、字尾綠；依動作主題分組的字根卡 */
+:root{
+  --paper:#f5f7fa; --sheet:#ffffff; --ink:#1d2a3e; --muted:#5b6a80; --rule:#dbe2ec;
+  --accent:#2f5bd3; --accent-soft:#e7eefc; --mark:#fff1a8;
+  --pre:#2f6fd0; --pre-bg:#e5eefb; --root:#c23a3a; --root-bg:#fbe9e7; --suf:#21875a; --suf-bg:#e3f3ea;
+  --f-display:"Source Serif 4", Georgia, "Noto Serif TC", serif;
+  --f-body:"Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#11161f; --sheet:#182030; --ink:#e6ebf3; --muted:#9aa8bd; --rule:#2a3548;
+  --accent:#86a6ff; --accent-soft:#1f2c4a; --mark:#5a4d12;
+  --pre:#8db4ff; --pre-bg:#1b2a44; --root:#ff8a80; --root-bg:#3a1f1e; --suf:#5fd19c; --suf-bg:#17332a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#11161f; --sheet:#182030; --ink:#e6ebf3; --muted:#9aa8bd; --rule:#2a3548;
+  --accent:#86a6ff; --accent-soft:#1f2c4a; --mark:#5a4d12;
+  --pre:#8db4ff; --pre-bg:#1b2a44; --root:#ff8a80; --root-bg:#3a1f1e; --suf:#5fd19c; --suf-bg:#17332a; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65;
+  padding:max(20px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1,h2,h3,p{margin:0}
+h1,h2{line-height:1.3;text-wrap:balance}
+h1{font-size:clamp(1.6rem,4vw,2.1rem)}
+h2{font-size:1.15rem;display:flex;align-items:baseline;gap:8px}
+h2 small{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);font-weight:500}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.lede{color:var(--muted);max-width:62ch}
+
+.site{display:flex;gap:8px;align-items:center;font-size:.9rem;color:var(--muted);flex-wrap:wrap}
+.site a{color:var(--accent);text-decoration:none;font-weight:500}
+.site .go{margin-left:auto;display:flex;gap:14px}
+
+/* 積木 */
+.blocks{display:inline-flex;flex-wrap:wrap;gap:3px;font-family:var(--f-display);font-size:1.15rem;line-height:1.2}
+.b{display:inline-flex;flex-direction:column;align-items:center;border-radius:6px;padding:3px 7px 2px;border:1.5px solid transparent}
+.b i{font-style:normal}
+.b small{font-family:var(--f-body);font-size:.66rem;line-height:1.3;white-space:nowrap;opacity:.9}
+.b.p{background:var(--pre-bg);color:var(--pre);border-color:color-mix(in srgb,var(--pre) 35%,transparent)}
+.b.r{background:var(--root-bg);color:var(--root);border-color:var(--root);font-weight:600}
+.b.s{background:var(--suf-bg);color:var(--suf);border-color:color-mix(in srgb,var(--suf) 35%,transparent)}
+
+.legend{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;display:grid;gap:10px}
+.legend .keys{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.88rem;color:var(--muted)}
+.legend .keys span{display:inline-flex;align-items:center;gap:6px}
+.legend .dot{width:14px;height:14px;border-radius:4px;display:inline-block}
+.eq{font-size:.95rem}
+.eq b{color:var(--root)}
+
+/* 搜尋＋主題 */
+.tools{position:sticky;top:0;z-index:5;background:var(--paper);padding:10px 0 8px;display:grid;gap:10px;border-bottom:1px solid var(--rule)}
+.search{display:flex;gap:8px}
+.search input{flex:1;min-width:0;font:inherit;font-size:1rem;padding:10px 14px;border:1.5px solid var(--rule);border-radius:10px;background:var(--sheet);color:var(--ink)}
+.search input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.chip{flex:0 0 auto;font:inherit;font-size:.86rem;border:1.5px solid var(--rule);background:var(--sheet);color:var(--muted);border-radius:999px;padding:3px 12px;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--sheet)}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.status{font-size:.86rem;color:var(--muted)}
+.hint{font-size:.92rem;background:var(--sheet);border:1px dashed var(--rule);border-radius:8px;padding:10px 14px}
+
+/* 字根卡 */
+.theme{display:flex;flex-direction:column;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;align-items:start}
+.root{background:var(--sheet);border:1px solid var(--rule);border-radius:10px}
+.root[open]{grid-column:1/-1;border-color:var(--root)}
+.root > summary{list-style:none;cursor:pointer;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline}
+.root > summary::-webkit-details-marker{display:none}
+.root > summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+.rs{font-family:var(--f-display);font-size:1.2rem;font-weight:600;color:var(--root)}
+.rn{font-family:var(--f-mono);font-size:.75rem;color:var(--muted);white-space:nowrap}
+.rm{grid-column:1/-1;font-size:.95rem}
+.rm em{font-style:normal;color:var(--muted);font-family:var(--f-display);margin-left:6px}
+.words{list-style:none;margin:0;padding:4px 14px 14px;display:grid;gap:10px}
+.wd{border-top:1px dashed var(--rule);padding-top:10px;display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:start}
+.wd .blocks{grid-column:1}
+.wd .say{grid-column:2;grid-row:1}
+.wd .info{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:.92rem}
+.wd .w{font-family:var(--f-display);font-size:1.05rem;font-weight:600}
+.wd .k{font-family:var(--f-display);color:var(--muted)}
+.wd .z{color:var(--ink)}
+.tag{font-family:var(--f-mono);font-size:.72rem;border:1px solid var(--rule);border-radius:4px;padding:0 6px;color:var(--accent);white-space:nowrap}
+.tag.basic{color:var(--muted)}
+.wd .lit{grid-column:1/-1;font-size:.82rem;color:var(--muted)}
+.say{border:1.5px solid var(--rule);background:var(--sheet);color:var(--accent);border-radius:999px;width:36px;height:36px;display:grid;place-items:center;cursor:pointer;padding:0}
+.say svg{width:18px;height:18px;fill:currentColor}
+.say:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+mark{background:var(--mark);color:inherit;padding:0 1px;border-radius:2px}
+footer{font-size:.82rem;color:var(--muted);border-top:1px solid var(--rule);padding-top:14px}
+.empty{color:var(--muted);text-align:center;padding:24px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="site" aria-label="網站"><a href="../">學測英文</a><span aria-hidden="true">/</span><span>字根</span>
+    <span class="go"><a href="../vocab/">單字複習</a><a href="../essay/">作文</a></span></nav>
+
+  <header style="display:grid;gap:8px">
+    <span class="eyebrow">Roots · 100 個常用字根</span>
+    <h1>字根拆字：看懂單字的積木</h1>
+    <p class="lede">一個長單字通常是「字首＋字根＋字尾」組成的。認得字根，就能從字面猜出意思。例字都從學測 Level 4–6 詞彙挑選，標「基礎」的是更常見的入門字。</p>
+  </header>
+
+  <section class="legend" aria-label="怎麼看積木">
+    <div class="keys">
+      <span><i class="dot" style="background:var(--pre)"></i>字首：改變方向或意思（in- 向內、re- 再）</span>
+      <span><i class="dot" style="background:var(--root)"></i>字根：核心意思</span>
+      <span><i class="dot" style="background:var(--suf)"></i>字尾：決定詞性（-ion 名詞、-ive 形容詞）</span>
+    </div>
+    <div class="blocks" aria-hidden="true"><span class="b p"><i>in</i><small>向內</small></span><span class="b r"><i>spect</i><small>看</small></span><span class="b s"><i>ion</i><small>名詞</small></span></div>
+    <p class="eq">往裡面<b>看</b>的動作 → <b>inspection 檢查</b></p>
+  </section>
+
+  <div class="tools">
+    <div class="search"><input type="search" id="q" placeholder="搜尋字根、意思或單字，例如 spect、看、inspection" autocomplete="off" aria-label="搜尋"></div>
+    <div class="chips" id="chips" role="group" aria-label="依主題篩選"></div>
+    <p class="status" id="status" role="status"></p>
+  </div>
+
+  <p class="hint" id="guess" hidden></p>
+  <div id="list"></div>
+
+  <footer>字根與意思依英文字源整理；例字與中文取自大考中心高中英文參考詞彙表 Level 4–6，「基礎」字為補充。拆法以好記為主，部分字源經過簡化。點喇叭使用裝置內建語音朗讀。</footer>
+</div>
+
+<script src="data.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var D = window.ROOTS, $ = function (id) { return document.getElementById(id); };
+  var themeName = {}; D.themes.forEach(function (t) { themeName[t[0]] = t[1]; });
+  var curTheme = '', curQ = '';
+
+  // ---------- 發音（沿用單字複習選的語音與語速，只讀不寫） ----------
+  var synth = window.speechSynthesis || null, pref = {};
+  try { pref = (JSON.parse(localStorage.getItem('gsat-vocab-v1')) || {}).set || {}; } catch (e) {}
+  function speak(text) {
+    if (!synth) return;
+    var u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = pref.rate || 0.9;
+    var v = pref.voice && synth.getVoices().find(function (x) { return x.name === pref.voice; });
+    if (v) { u.voice = v; u.lang = v.lang; }
+    if (synth.speaking || synth.pending) { synth.cancel(); setTimeout(function () { synth.speak(u); }, 120); }
+    else synth.speak(u);
+  }
+
+  // ---------- 畫面 ----------
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function blocks(parts) {
+    return '<span class="blocks">' + parts.map(function (p) {
+      return '<span class="b ' + p[1] + '"><i>' + esc(p[0]) + '</i>' + (p[2] ? '<small>' + esc(p[2]) + '</small>' : '<small>&nbsp;</small>') + '</span>';
+    }).join('') + '</span>';
+  }
+  function literal(parts) {
+    var g = parts.filter(function (p) { return p[2]; }).map(function (p) { return p[2]; });
+    return g.length > 1 ? '字面：' + g.join(' ＋ ') : '';
+  }
+  var SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  function hl(text, q) {
+    if (!q) return esc(text);
+    var i = text.toLowerCase().indexOf(q);
+    return i < 0 ? esc(text) : esc(text.slice(0, i)) + '<mark>' + esc(text.slice(i, i + q.length)) + '</mark>' + esc(text.slice(i + q.length));
+  }
+  function card(r, q, open) {
+    var lv = r.x.filter(function (w) { return w.l; }).length;
+    var h = '<details class="root"' + (open ? ' open' : '') + '><summary>' +
+      '<span class="rs">' + hl(r.s, q) + '</span><span class="rn">' + r.x.length + ' 字・L4–6 ' + lv + '</span>' +
+      '<span class="rm">' + hl(r.m, q) + '<em>' + esc(r.e) + '</em></span></summary><ul class="words">';
+    r.x.forEach(function (w) {
+      var lit = literal(w.p);
+      h += '<li class="wd">' + blocks(w.p) +
+        '<button class="say" type="button" data-say="' + esc(w.w) + '" aria-label="唸出 ' + esc(w.w) + '">' + SPK + '</button>' +
+        '<span class="info"><span class="w">' + hl(w.w, q) + '</span>' + (w.k ? '<span class="k">[' + esc(w.k.replace(/!/g, 'ḷ')) + ']</span>' : '') +
+        '<span class="z">' + hl(w.z, q) + '</span>' +
+        (w.l ? '<span class="tag">L' + w.l + '</span>' : '<span class="tag basic">基礎</span>') + '</span>' +
+        (lit ? '<span class="lit">' + esc(lit) + '</span>' : '') + '</li>';
+    });
+    return h + '</ul></details>';
+  }
+
+  function matches(r, q) {
+    if (!q) return true;
+    if (r.s.toLowerCase().indexOf(q) >= 0 || r.m.indexOf(q) >= 0 || r.e.toLowerCase().indexOf(q) >= 0) return true;
+    // 例字含查詢字，或查詢字含例字（inspection → inspect）
+    return r.x.some(function (w) { return w.w.indexOf(q) >= 0 || w.z.indexOf(q) >= 0 || (w.w.length >= 5 && q.indexOf(w.w) === 0); });
+  }
+  // 查不到的英文字：猜它可能含哪些字根（長度 ≥ 3 的寫法）
+  function guessRoots(word) {
+    var hits = [];
+    D.roots.forEach(function (r) {
+      var f = r.f.filter(function (x) { return x.length >= 3 && word.indexOf(x) >= 0; });
+      if (f.length) hits.push([r, f.sort(function (a, b) { return b.length - a.length; })[0]]);
+    });
+    // 拿掉被更長字根包住的（retract 裡的 act 其實是 tract 的一部分）
+    hits = hits.filter(function (h) { return !hits.some(function (o) { return o !== h && o[1].length > h[1].length && o[1].indexOf(h[1]) >= 0; }); });
+    return hits.sort(function (a, b) { return b[1].length - a[1].length; }).slice(0, 4);
+  }
+
+  function render() {
+    var q = curQ, out = '', n = 0, nw = 0;
+    D.themes.forEach(function (t) {
+      if (curTheme && curTheme !== t[0]) return;
+      var rs = D.roots.filter(function (r) { return r.t === t[0] && matches(r, q); });
+      if (!rs.length) return;
+      n += rs.length; rs.forEach(function (r) { nw += r.x.length; });
+      out += '<section class="theme"><h2>' + esc(t[1]) + ' <small>' + rs.length + ' 個字根</small></h2><div class="grid">' +
+        rs.map(function (r) { return card(r, q, !!q && rs.length <= 3); }).join('') + '</div></section>';
+    });
+    $('list').innerHTML = out || '<p class="empty">找不到符合的字根。</p>';
+    $('status').textContent = (q || curTheme ? '符合 ' : '共 ') + n + ' 個字根、' + nw + ' 個例字' + (q || curTheme ? '' : '，點字根卡看拆字');
+
+    var g = $('guess');
+    if (q && !n && /^[a-z]{4,}$/.test(q)) {
+      var hits = guessRoots(q);
+      if (hits.length) {
+        g.innerHTML = '「<b>' + esc(q) + '</b>」不在例字裡，但可能含有這些字根：' + hits.map(function (h) {
+          return '<b style="color:var(--root)">' + esc(h[1]) + '</b>（' + esc(h[0].m) + '）';
+        }).join('、') + '。實際字源仍以字典為準。';
+        g.hidden = false; return;
+      }
+    }
+    g.hidden = true;
+  }
+
+  // ---------- 主題按鈕 ----------
+  var chips = [['', '全部']].concat(D.themes);
+  $('chips').innerHTML = chips.map(function (t) {
+    return '<button class="chip" type="button" data-t="' + t[0] + '" aria-pressed="' + (t[0] === curTheme) + '">' + esc(t[1]) + '</button>';
+  }).join('');
+  $('chips').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip'); if (!b) return;
+    curTheme = b.dataset.t;
+    document.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c === b); });
+    render();
+  });
+
+  var tmr;
+  $('q').addEventListener('input', function (e) {
+    clearTimeout(tmr);
+    tmr = setTimeout(function () { curQ = e.target.value.trim().toLowerCase(); render(); }, 150);
+  });
+  $('list').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-say]'); if (b) speak(b.dataset.say);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

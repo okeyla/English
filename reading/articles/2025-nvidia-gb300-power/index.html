@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>架構分明的技術報告｜文章解說</title>
+<meta name="description" content="從 NVIDIA 一篇電力技術文章，學「問題、解法、結果、意義、結論」五段式報告寫法和每段的關鍵句型。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../../article.css?v=1">
+</head>
+<body class="page" data-slug="2025-nvidia-gb300-power">
+<div class="wrap">
+<nav class="site" aria-label="網站"><a href="../../../">學測英文</a><span aria-hidden="true">/</span><a href="../../">文章解說</a>
+  <span class="go"><a href="../../../vocab/">單字</a><a href="../../../essay/">作文</a></span></nav>
+
+<header class="art-head">
+  <span class="art-meta"><span class="kind">技術報告</span><span>2025</span><span>NVIDIA 開發者部落格</span></span>
+  <h1>How New GB300 NVL72 Features Provide Steady Power for AI</h1>
+  <p class="zh-t">學寫「架構分明」的報告：GB300 如何讓 AI 用電更穩定</p>
+</header>
+
+<article class="art-body">
+        <section class="bg">
+          <h3>先看背景</h3>
+          <p>訓練 AI 時，上萬顆 GPU 會「同時」開始運算、「同時」停下來，整座資料中心的用電就會忽高忽低，對電網造成壓力。NVIDIA 在 GB300 NVL72 伺服器的電源裡加入了儲能元件，讓用電曲線變平順。</p>
+          <p>這篇文章的內容很技術，但它的<b>寫法</b>非常值得學：五個段落，一段一個任務，每段都有固定的句型。學會這個骨架，寫學測作文、自主學習報告、科展報告都用得上。</p>
+          <p>下面的英文例句是本頁改寫的，<mark>標色</mark>的是原文用到的句型。原文請看文末連結。</p>
+        </section>
+
+        <section>
+          <h3>文章結構：五段式報告</h3>
+          <div class="steps">
+            <div class="step"><span class="tag">1</span><div><h3>描述問題 <small>Problem</small></h3><p>現在遇到什麼困難？原因是什麼？常用因果句型。</p></div></div>
+            <div class="step"><span class="tag">2</span><div><h3>說明解法 <small>Solution</small></h3><p>為了解決這個問題，我們做了什麼？</p></div></div>
+            <div class="step"><span class="tag">3</span><div><h3>呈現結果 <small>Results</small></h3><p>用數字說話，並比較「使用前」和「使用後」。</p></div></div>
+            <div class="step"><span class="tag">4</span><div><h3>探討意義 <small>Benefits</small></h3><p>這個結果帶來什麼好處？</p></div></div>
+            <div class="step"><span class="tag">5</span><div><h3>結論與建議 <small>Conclusion</small></h3><p>呼應開頭的問題，總結成果，最後提出建議。</p></div></div>
+          </div>
+          <p class="tip-line">學測作文的「問題解決型」題目（例如：如何減少塑膠使用、如何改善校園問題）也可以用這個順序：第一段寫問題和原因，第二段寫解法和預期效果。</p>
+        </section>
+
+        <section class="ex" data-ex>
+          <div class="ex-head"><h3>五段重點對照</h3><button class="toggle" type="button">隱藏中文</button></div>
+          <p class="muted-s">英文為本頁改寫，<mark>標色</mark>的是原文句型。</p>
+          <ol class="sent">
+            <li><span class="role">1 問題</span><span class="en">When AI is trained, thousands of GPUs work <mark>in lockstep</mark>, doing the same calculation on different data at the same moment.<span class="zh">訓練 AI 時，上千顆 GPU 步調一致地運作，在同一時間對不同的資料做相同的運算。</span></span></li>
+            <li><span class="role">1 問題</span><span class="en">This timing <mark>results in</mark> big swings in power use across the whole grid.<span class="zh">這種同步會造成整個電網用電量大幅波動。</span></span></li>
+            <li><span class="role">1 問題</span><span class="en"><mark>Unlike</mark> ordinary data center work, AI jumps <mark>abruptly</mark> between resting and using full power.<span class="zh">和一般資料中心的工作不同，AI 會在閒置和全速耗電之間突然切換。</span></span></li>
+            <li><span class="role">2 解法</span><span class="en"><mark>To address these challenges</mark>, NVIDIA <mark>is introducing</mark> a complete power-smoothing system in its GB300 platform.<span class="zh">為了因應這些挑戰，NVIDIA 在 GB300 平台中導入一套完整的電力平穩系統。</span></span></li>
+            <li><span class="role">3 結果</span><span class="en">In one training test, the highest power demand on the grid <mark>was reduced by 30%</mark>, and the sudden jumps became much smaller.<span class="zh">在一次訓練測試中，電網承受的最高用電需求降低了 30%，突然的跳動也小了很多。</span></span></li>
+            <li><span class="role">3 對比</span><span class="en"><mark>With the old</mark> power supply, the power taken from the grid went up and down with the servers. <mark>With the new</mark> design, these changes <mark>are largely eliminated</mark>.<span class="zh">使用舊電源時，從電網取得的電力會跟著伺服器上下波動。改用新設計後，這些變化大多被消除了。</span></span></li>
+            <li><span class="role">4 意義</span><span class="en">Storing energy <mark>not only</mark> smooths out sudden changes <mark>but also</mark> lowers the peak demand of the whole data center.<span class="zh">儲存能量不僅能讓突然的變化變平穩，還能降低整座資料中心的尖峰用電。</span></span></li>
+            <li><span class="role">4 意義</span><span class="en">With good energy storage, operators can plan for average use instead of the peak, <mark>enabling</mark> more servers to run on the same power budget.<span class="zh">有了好的儲能設計，業者可以依平均用電而不是尖峰用電來規劃，讓同樣的電力預算能跑更多伺服器。</span></span></li>
+            <li><span class="role">5 結論</span><span class="en">These new features <mark>achieve a significant reduction in</mark> the peak and sudden loads on the grid.<span class="zh">這些新功能讓電網承受的尖峰和瞬間負載大幅下降。</span></span></li>
+            <li><span class="role">5 建議</span><span class="en">Data center operators <mark>should consider</mark> adding power smoothing and energy storage <mark>to</mark> cut peak use, <mark>(to)</mark> fit more computers in, <mark>and (to)</mark> save on costs.<span class="zh">資料中心業者應該考慮加入電力平穩和儲能技術，以降低尖峰用電、放進更多電腦，並節省成本。</span></span></li>
+          </ol>
+        </section>
+
+        <section>
+          <h3>每一段的句型工具箱</h3>
+          <div class="tbl"><table>
+            <thead><tr><th>段落</th><th>句型</th><th>意思</th></tr></thead>
+            <tbody>
+              <tr><td>1 問題</td><td class="en-c">A results in B<br>A causes B<br>A leads to B</td><td>A 造成 B（A 是原因，B 是結果）</td></tr>
+              <tr><td>1 問題</td><td class="en-c">B results from A</td><td>B 起因於 A（方向相反，別寫錯）</td></tr>
+              <tr><td>2 解法</td><td class="en-c">To address this problem, S + V…</td><td>為了解決這個問題，某人做了…</td></tr>
+              <tr><td>3 結果</td><td class="en-c">X is reduced / increased by 30%</td><td>X 減少／增加了 30%（by 表示差額）</td></tr>
+              <tr><td>3 對比</td><td class="en-c">With the old…, … With the new…, …</td><td>用了舊方法…；改用新方法後…</td></tr>
+              <tr><td>4 意義</td><td class="en-c">not only A but also B</td><td>不但 A，而且 B</td></tr>
+              <tr><td>4 意義</td><td class="en-c">…, enabling / allowing (for) N</td><td>…，因此能夠…（分詞構句接好處）</td></tr>
+              <tr><td>5 建議</td><td class="en-c">S should consider V-ing … to A, B, and C</td><td>某人應考慮做…，以達到 A、B、C 三個好處</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+
+        <section>
+          <h3>學測 4–6 級單字</h3>
+          <div class="tbl"><table>
+            <thead><tr><th>單字</th><th>級別</th><th>意思</th><th>文中用法</th></tr></thead>
+            <tbody>
+              <tr><td class="en-c">consume → consumption</td><td><span class="lv-tag">L4</span> <span class="lv-tag">L6</span></td><td>v. 消耗 → n. 消耗量</td><td class="en-c">rack power consumption</td></tr>
+              <tr><td class="en-c">demand</td><td><span class="lv-tag">L4</span></td><td>n. 需求</td><td class="en-c">peak power demand</td></tr>
+              <tr><td class="en-c">reduction</td><td><span class="lv-tag">L4</span></td><td>n. 減少</td><td class="en-c">a significant reduction</td></tr>
+              <tr><td class="en-c">eliminate</td><td><span class="lv-tag">L4</span></td><td>v. 消除</td><td class="en-c">largely eliminated</td></tr>
+              <tr><td class="en-c">resemble</td><td><span class="lv-tag">L4</span></td><td>v. 類似</td><td class="en-c">resembles fluctuations</td></tr>
+              <tr><td class="en-c">efficiency</td><td><span class="lv-tag">L4</span></td><td>n. 效率</td><td class="en-c">energy efficiency</td></tr>
+              <tr><td class="en-c">abrupt</td><td><span class="lv-tag">L5</span></td><td>adj. 突然的</td><td class="en-c">abrupt transitions</td></tr>
+              <tr><td class="en-c">transition</td><td><span class="lv-tag">L6</span></td><td>n. 轉變、切換</td><td class="en-c">transitions between idle and high-power states</td></tr>
+              <tr><td class="en-c">comprehensive</td><td><span class="lv-tag">L6</span></td><td>adj. 全面的</td><td class="en-c">a comprehensive solution</td></tr>
+              <tr><td class="en-c">integrate</td><td><span class="lv-tag">L6</span></td><td>v. 整合、加入</td><td class="en-c">integrating energy storage</td></tr>
+              <tr><td class="en-c">innovation</td><td><span class="lv-tag">L6</span></td><td>n. 創新</td><td class="en-c">the innovations in energy storage</td></tr>
+              <tr><td class="en-c">density</td><td><span class="lv-tag">L6</span></td><td>n. 密度</td><td class="en-c">increased compute density</td></tr>
+            </tbody>
+          </table></div>
+          <p class="tip-line">不在詞彙表、但值得認得的詞：<span class="en-i">fluctuation</span> 波動、<span class="en-i">synchronization</span> 同步、<span class="en-i">grid</span> 電網、<span class="en-i">peak</span> 尖峰、<span class="en-i">workload</span> 工作量、<span class="en-i">idle</span> 閒置的、<span class="en-i">in lockstep</span> 步調一致地。</p>
+        </section>
+
+        <section>
+          <h3>換成學生題目：五段式示範</h3>
+          <p>把同樣的骨架套到學測常見的「問題解決」題目，例如「午休時間教室太吵」：</p>
+          <div class="pats">
+            <div><span class="p">1 問題：<b>results in</b></span><span class="use">Many students chat during the lunch break, which results in a noisy classroom and poor rest.</span><span class="tip">, which results in… 用 which 指前面整件事，一句寫完原因和結果。</span></div>
+            <div><span class="p">2 解法：<b>To address this problem,</b></span><span class="use">To address this problem, our class introduced a "quiet corner" for those who want to talk.</span><span class="tip">句首不定詞表示目的，後面一定要接完整句子。</span></div>
+            <div><span class="p">3 結果：<b>is reduced by</b></span><span class="use">After two weeks, the number of complaints was reduced by half.</span><span class="tip">by half / by 30% 表示「減少的幅度」。</span></div>
+            <div><span class="p">3 對比：<b>With the old… With the new…</b></span><span class="use">With the old rule, everyone had to stay silent. With the new corner, students can choose.</span><span class="tip">兩句結構相同，對比一眼就看得出來。</span></div>
+            <div><span class="p">4 意義：<b>not only… but also…</b></span><span class="use">The corner not only gives us a quiet room but also lets friends talk without guilt.</span><span class="tip">not only 和 but also 後面要接同一種詞性。</span></div>
+            <div><span class="p">5 建議：<b>should consider V-ing … to</b></span><span class="use">Other classes should consider trying this idea to sleep better, focus more, and argue less.</span><span class="tip">最後用三個好處收尾，節奏好、好記。</span></div>
+          </div>
+        </section>
+
+        <section>
+          <h3>文法亮點</h3>
+          <div class="qa">
+            <details><summary>reduced by 30% 和 reduced to 30% 差在哪？</summary><p>by 表示「差額」：從 100 減少 30，剩 70。to 表示「結果」：從 100 減少到 30。寫數據時這個介系詞一錯，意思就完全不同。</p></details>
+            <details><summary>…, enabling more racks：enabling 前面沒有主詞，怎麼看？</summary><p>這是分詞構句，enabling 的主詞是前面整件事（有效的儲能）。意思等於 …, and this enables more racks…。作文裡用 ", V-ing" 接結果，句子會更精簡。</p></details>
+            <details><summary>allowing for 和 allowing 一樣嗎？</summary><p>不太一樣。allow + 受詞 + to V＝允許某人做某事；allow for + N＝讓某事成為可能、把某事考慮進去。原文的 allowing for reduced total power allocation 是「讓減少總電力配置成為可能」。</p></details>
+            <details><summary>to optimize…, enable…, and save…：後兩個為什麼沒有 to？</summary><p>平行結構：三個動詞共用一個 to，第二、三個可以省略 to。三個項目要同一種形式（都是原形動詞），這是學測作文很常被扣分的地方。</p></details>
+            <details><summary>NVIDIA is introducing…：為什麼用現在進行式？</summary><p>現在進行式也可以表示「已經安排好、正在推出」的事，帶有「這是新消息」的感覺。新聞稿和產品公告很常這樣寫。</p></details>
+          </div>
+        </section>
+
+        <p class="src">出處：<a href="https://developer.nvidia.com/blog/how-new-gb300-nvl72-features-provide-steady-power-for-ai/" target="_blank" rel="noopener">How New GB300 NVL72 Features Provide Steady Power for AI</a>，NVIDIA 開發者部落格，2025 年。五段式架構參考一份網路上的英文學習筆記。本頁英文為改寫，只引用原文句型；中文為本頁自譯，學生題目例句為本頁另寫的練習句。</p>
+</article>
+
+<nav class="pager" id="pager" aria-label="其他文章"></nav>
+</div>
+<script src="../../articles.js?v=2"></script>
+<script src="../../article.js?v=1"></script>
+</body>
+</html>

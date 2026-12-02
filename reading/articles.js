@@ -1,5 +1,6 @@
 // 文章清單：新文章加一筆在最上面（依文章日期由新到舊），
 // 再建立 articles/<slug>/index.html（範本在專案的 tools/article_template.html）。
+// 原始檔（PDF、圖片）放在專案的 文章來源/<slug>/，不會上傳到網站。
 window.ARTICLES = [
  {
   "slug": "2026-12-01-jensen-hearing",
@@ -18,6 +19,24 @@ window.ARTICLES = [
   "title": "A Message to Our Company",
   "zh": "黃仁勳致員工信",
   "sum": "一封負責任的道歉信：直接認錯、不找藉口、分對象說話。"
+ },
+ {
+  "slug": "2026-05-futurum-ai-cake",
+  "date": "2026-05",
+  "kind": "產業報告",
+  "who": "Futurum 研究機構（NVIDIA 委託）",
+  "title": "Five Layers of the AI Cake",
+  "zh": "AI 五層蛋糕",
+  "sum": "能源、晶片、基礎設施、模型、應用：用一個比喻撐起整篇論說文。"
+ },
+ {
+  "slug": "2025-nvidia-gb300-power",
+  "date": "2025",
+  "kind": "技術報告",
+  "who": "NVIDIA 開發者部落格",
+  "title": "How New GB300 NVL72 Features Provide Steady Power for AI",
+  "zh": "學寫架構分明的報告",
+  "sum": "問題、解法、結果、意義、結論：五段式報告和每段的關鍵句型。"
  },
  {
   "slug": "2022-05-31-musk-wfh",

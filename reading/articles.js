@@ -30,6 +30,15 @@ window.ARTICLES = [
   "sum": "能源、晶片、基礎設施、模型、應用：用一個比喻撐起整篇論說文。"
  },
  {
+  "slug": "2025-11-10-buffett-thanksgiving",
+  "date": "2025-11-10",
+  "kind": "致股東信",
+  "who": "波克夏董事長 巴菲特",
+  "title": "To My Fellow Shareholders",
+  "zh": "巴菲特 95 歲的感恩節信",
+  "sum": "童年回憶、運氣不公平、交棒與捐款，最後是幾句簡短有力的人生建議。"
+ },
+ {
   "slug": "2025-nvidia-gb300-power",
   "date": "2025",
   "kind": "技術報告",

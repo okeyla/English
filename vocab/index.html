@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header class="bar">
@@ -52,6 +52,7 @@
     <div class="actions">
       <a class="btn primary" href="#review" id="go-review">開始複習</a>
       <a class="btn" href="#triage" id="go-triage">快速篩選還沒看過的字</a>
+      <a class="btn" href="#quiz" id="go-quiz">克漏字小測驗（10 題）</a>
     </div>
 
     <details class="how">
@@ -131,6 +132,43 @@
     </div>
   </section>
 
+  <!-- QUIZ -->
+  <section id="v-quiz" class="view" hidden>
+    <div class="cardbar">
+      <a class="link" href="#home">← 回今日</a>
+      <span class="mode">克漏字</span>
+      <span class="count" id="z-count"></span>
+    </div>
+    <div class="progress" aria-hidden="true"><i id="z-bar"></i></div>
+    <article class="card qz" id="z-card">
+      <p class="muted small" id="z-src"></p>
+      <p class="ex-en qz-sen" id="z-sen"></p>
+      <p class="muted small" id="z-note"></p>
+      <div class="opts" id="z-opts" role="group" aria-label="選項"></div>
+      <div class="qz-fb" id="z-fb" hidden>
+        <p class="qz-res" id="z-res"></p>
+        <div class="ex-row"><p class="ex-en" id="z-full"></p>
+          <button class="say small" id="z-say" aria-label="唸出例句" title="唸出例句"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/></svg></button></div>
+        <p class="ex-zh" id="z-zh"></p>
+      </div>
+    </article>
+    <div class="controls"><button class="btn primary wide" id="z-next" hidden>下一題</button>
+      <p class="muted small center" id="z-hint">選出最適合填入空格的單字。鍵盤可按 1–4。</p></div>
+  </section>
+
+  <section id="v-qdone" class="view" hidden>
+    <div class="done">
+      <h1 id="q-title"></h1>
+      <p class="muted" id="q-text"></p>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="q-add" hidden></button>
+      <a class="btn" href="#quiz" id="q-again">再測 10 題</a>
+      <a class="btn" href="#home">回到今日</a>
+    </div>
+    <ul class="list" id="q-wrong"></ul>
+  </section>
+
   <!-- LIST -->
   <section id="v-list" class="view" hidden>
     <h1>單字表</h1>
@@ -191,6 +229,6 @@
 </main>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

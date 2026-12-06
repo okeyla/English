@@ -109,7 +109,7 @@
   if (synth) { loadVoices(); synth.onvoiceschanged = loadVoices; }
 
   // ---------- 畫面切換 ----------
-  var views = ['home', 'card', 'done', 'list', 'settings'];
+  var views = ['home', 'card', 'done', 'quiz', 'qdone', 'list', 'settings'];
   function show(v) {
     views.forEach(function (x) { $('v-' + x).hidden = x !== v; });
     document.querySelectorAll('[data-nav]').forEach(function (a) {
@@ -124,6 +124,7 @@
     var h = location.hash.slice(1) || 'home';
     if (h === 'review') startSession('review');
     else if (h === 'triage') startSession('triage');
+    else if (h === 'quiz') startQuiz();
     else if (h === 'list') { show('list'); renderList(true); }
     else if (h === 'settings') { show('settings'); renderSettings(); }
     else { show('home'); renderHome(); }
@@ -279,6 +280,131 @@
     }
     return out;
   }
+
+
+  // ---------- 克漏字小測驗 ----------
+  // 題目來源：今天複習過的字＋今天到期的字＋今天的新字；不夠 10 題再從學習中的字補
+  function blankOf(w) {
+    var bases = w.w.split('/').map(function (x) { return x.replace(/\(.*?\)/g, '').trim(); }).filter(Boolean);
+    for (var i = 0; i < bases.length; i++) {
+      var b = bases[i].replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      // 只接受一般的詞形變化（-s/-es/-ed/-ing/-er/-est、y→ied、子音重複），避免 art 誤抓 artist
+      var alt = b + '(?:[a-z]?(?:s|es|d|ed|ing|er|est))?';
+      if (/e$/.test(bases[i])) alt += '|' + b.slice(0, -1) + 'ing';
+      if (/[^aeiou]y$/.test(bases[i])) alt += '|' + b.slice(0, -1) + 'i(?:es|ed|er|est)';
+      var m = new RegExp('\\b(' + alt + ')\\b', 'i').exec(w.ex);
+      if (m && /^[A-Za-z]/.test(bases[i])) return { base: bases[i], hit: m[1], at: m.index };
+    }
+    return null;
+  }
+  function posOf(w) {
+    var m = /^\s*(vt|vi|v|n|adj|a|adv|prep|conj|pron)\b/i.exec(w.d);
+    if (!m) return '?';
+    var p = m[1].toLowerCase();
+    return p === 'vt' || p === 'vi' ? 'v' : p === 'a' ? 'adj' : p;
+  }
+  function zhPairs(d) { // 中文定義裡每兩個相連的中文字
+    var s = d.replace(/[^一-鿿]+/g, '|'), out = [];
+    for (var i = 0; i < s.length - 1; i++) if (s[i] !== '|' && s[i + 1] !== '|') out.push(s.slice(i, i + 2));
+    return out;
+  }
+  function reviewedToday(c) { return c && c.due - c.iv === today(); }
+  var ZQ = [], zi = 0, zRight = 0, zWrong = [], zAns = null;
+  function startQuiz() {
+    var t = today(), seen = {}, pick = [];
+    function add(list) {
+      shuffle(list).forEach(function (w) {
+        if (pick.length >= 10 || seen[w.k]) return;
+        var bl = blankOf(w); if (!bl) return;
+        seen[w.k] = 1; pick.push({ w: w, bl: bl });
+      });
+    }
+    var cnt = counts();
+    add(W.filter(function (w) { var c = S.cards[w.k]; return inLv(w) && c && (reviewedToday(c) || c.due <= t); }));
+    add(W.filter(function (w) { return inLv(w) && !S.cards[w.k]; }).sort(byRank).slice(0, cnt.newLeft));
+    var fromToday = pick.length;
+    add(W.filter(function (w) { var c = S.cards[w.k]; return inLv(w) && c && c.iv < DONE_IV; }));
+    add(W.filter(inLv));
+    ZQ = pick.map(function (q) {
+      var p = posOf(q.w), lv = q.w.lv, used = {}; used[q.bl.base.toLowerCase()] = 1;
+      var pool = shuffle(W.filter(function (x) { return x.lv === lv && posOf(x) === p && x.w.indexOf('/') < 0 && x.w.indexOf(' ') < 0; }));
+      if (pool.length < 10) pool = shuffle(W.filter(function (x) { return posOf(x) === p && x.w.indexOf('/') < 0; }));
+      var opts = [q.bl.base], zh = {};
+      zhPairs(q.w.d).forEach(function (p) { zh[p] = 1; });
+      for (var i = 0; i < pool.length && opts.length < 4; i++) {
+        var o = pool[i].w.replace(/\(.*?\)/g, '').trim(), lo = o.toLowerCase();
+        if (used[lo] || lo.slice(0, 4) === q.bl.base.toLowerCase().slice(0, 4)) continue;
+        // 中文意思有兩個字相同（例如「醫生」）就可能是同義字，兩個都填得進去，換一個
+        if (zhPairs(pool[i].d).some(function (p) { return zh[p]; })) continue;
+        used[lo] = 1; opts.push(o);
+      }
+      q.opts = shuffle(opts);
+      return q;
+    });
+    zi = 0; zRight = 0; zWrong = [];
+    $('z-src').textContent = fromToday >= ZQ.length ? '題目來自今天複習的字' : '今天的字有 ' + fromToday + ' 題，其餘從學習中的字補足';
+    show('quiz'); quizNext();
+  }
+  function quizNext() {
+    var q = ZQ[zi];
+    if (!q) { quizDone(); return; }
+    zAns = null;
+    var ex = q.w.ex, bl = q.bl;
+    $('z-count').textContent = (zi + 1) + ' / ' + ZQ.length;
+    $('z-bar').style.width = (zi / ZQ.length * 100) + '%';
+    $('z-sen').innerHTML = esc(ex.slice(0, bl.at)) + '<span class="blank">' + (zi + 1) + '</span>' + esc(ex.slice(bl.at + bl.hit.length));
+    $('z-note').textContent = bl.hit.toLowerCase() !== bl.base.toLowerCase() ? '選項是原形，原句裡的字有詞形變化。' : '';
+    $('z-opts').innerHTML = q.opts.map(function (o, i) { return '<button class="opt" data-i="' + i + '"><small>' + (i + 1) + '</small>' + esc(o) + '</button>'; }).join('');
+    $('z-fb').hidden = true; $('z-next').hidden = true;
+    var card = $('z-card'); card.classList.remove('flip'); void card.offsetWidth; card.classList.add('flip');
+  }
+  function quizAnswer(i) {
+    var q = ZQ[zi]; if (!q || zAns !== null) return;
+    zAns = i;
+    var ok = q.opts[i] === q.bl.base;
+    if (ok) zRight++; else zWrong.push(q.w);
+    [].forEach.call($('z-opts').children, function (b, j) {
+      b.disabled = true;
+      if (q.opts[j] === q.bl.base) b.classList.add('right'); else if (j === i) b.classList.add('wrong');
+    });
+    $('z-res').textContent = ok ? '答對了！' : '答案是 ' + q.bl.base + '';
+    $('z-res').className = 'qz-res ' + (ok ? 'ok' : 'no');
+    $('z-full').innerHTML = highlight(q.w.ex, q.w.w) + ' <span class="muted small">— ' + esc(q.w.w) + ' ' + esc(q.w.d) + '</span>';
+    $('z-zh').textContent = q.w.exz;
+    $('z-fb').hidden = false;
+    $('z-next').hidden = false; $('z-next').textContent = zi + 1 < ZQ.length ? '下一題' : '看成績';
+    $('z-next').focus();
+  }
+  function quizDone() {
+    show('qdone');
+    var n = ZQ.length;
+    $('q-title').textContent = '答對 ' + zRight + ' / ' + n + ' 題';
+    $('q-text').textContent = !n ? '目前沒有可以出題的字。' : zRight === n ? '全對！今天的字都記住了。' : '下面是答錯的字，可以排進今天的複習再看一次。';
+    $('q-wrong').hidden = !zWrong.length;
+    $('q-wrong').innerHTML = zWrong.map(function (w) {
+      return '<li><span class="w">' + esc(w.w) + '<small>L' + w.lv + '</small></span><span class="d">' + esc(w.d) + '</span></li>';
+    }).join('');
+    var add = $('q-add');
+    add.hidden = !zWrong.length; add.disabled = false;
+    add.textContent = '把答錯的 ' + zWrong.length + ' 個字排進今天的複習';
+  }
+  $('z-opts').addEventListener('click', function (e) { var b = e.target.closest('.opt'); if (b) quizAnswer(+b.dataset.i); });
+  $('z-next').addEventListener('click', function () { zi++; quizNext(); });
+  $('z-say').addEventListener('click', function () { if (ZQ[zi]) speak(ZQ[zi].w.ex); });
+  $('q-add').addEventListener('click', function () {
+    var t = today();
+    zWrong.forEach(function (w) {
+      var c = S.cards[w.k];
+      if (c) { c.due = t; c.iv = 0; c.reps = 0; } else S.cards[w.k] = { iv: 0, ef: 2.3, reps: 0, lapses: 0, due: t };
+    });
+    save(); this.disabled = true; this.textContent = '已排進今天的複習';
+  });
+  $('q-again').addEventListener('click', function (e) { if (location.hash === '#quiz') { e.preventDefault(); startQuiz(); } });
+  document.addEventListener('keydown', function (e) {
+    if ($('v-quiz').hidden || e.target.matches('input,select,textarea')) return;
+    if (zAns === null && /^[1-4]$/.test(e.key)) quizAnswer(+e.key - 1);
+    else if (zAns !== null && (e.key === 'Enter' || e.key === ' ') && e.target.id !== 'z-next') { e.preventDefault(); zi++; quizNext(); }
+  });
 
   // ---------- 單字表 ----------
   var listShown = 0, listRows = [];

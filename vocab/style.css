@@ -146,3 +146,19 @@ input[type=search],select{font:inherit;font-size:16px;border:1.5px solid var(--l
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:999px;font-size:.9rem;z-index:20;max-width:calc(100% - 32px)}
 
 @media (prefers-reduced-motion:no-preference){.card.flip{animation:flip .18s ease-out}@keyframes flip{from{transform:translateY(6px)}to{transform:none}}}
+
+/* quiz */
+.qz{min-height:0;gap:14px}
+.qz-sen{font-size:1.25rem}
+.qz-sen .blank{display:inline-block;min-width:5.5em;border-bottom:2px solid var(--accent-2);text-align:center;color:var(--accent-2);font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opt{font:inherit;font-family:var(--f-en);font-size:1.1rem;text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:48px;display:flex;gap:8px;align-items:center;overflow-wrap:anywhere}
+.opt small{font-family:var(--f-num);font-size:.72rem;color:var(--muted)}
+.opt:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+.opt[disabled]{cursor:default}
+.opt.right{border-color:var(--good);background:var(--good-bg);color:var(--good);font-weight:600}
+.opt.wrong{border-color:var(--again);background:var(--again-bg);color:var(--again)}
+.qz-fb{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--rule);padding-top:12px}
+.qz-res{font-weight:500}
+.qz-res.ok{color:var(--good)}
+.qz-res.no{color:var(--again)}

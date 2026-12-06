@@ -330,13 +330,14 @@
       var pool = shuffle(W.filter(function (x) { return x.lv === lv && posOf(x) === p && x.w.indexOf('/') < 0 && x.w.indexOf(' ') < 0; }));
       if (pool.length < 10) pool = shuffle(W.filter(function (x) { return posOf(x) === p && x.w.indexOf('/') < 0; }));
       var opts = [q.bl.base], zh = {};
+      q.defs = {}; q.defs[q.bl.base] = q.w.d;
       zhPairs(q.w.d).forEach(function (p) { zh[p] = 1; });
       for (var i = 0; i < pool.length && opts.length < 4; i++) {
         var o = pool[i].w.replace(/\(.*?\)/g, '').trim(), lo = o.toLowerCase();
         if (used[lo] || lo.slice(0, 4) === q.bl.base.toLowerCase().slice(0, 4)) continue;
         // 中文意思有兩個字相同（例如「醫生」）就可能是同義字，兩個都填得進去，換一個
         if (zhPairs(pool[i].d).some(function (p) { return zh[p]; })) continue;
-        used[lo] = 1; opts.push(o);
+        used[lo] = 1; opts.push(o); q.defs[o] = pool[i].d;
       }
       q.opts = shuffle(opts);
       return q;
@@ -354,7 +355,8 @@
     $('z-bar').style.width = (zi / ZQ.length * 100) + '%';
     $('z-sen').innerHTML = esc(ex.slice(0, bl.at)) + '<span class="blank">' + (zi + 1) + '</span>' + esc(ex.slice(bl.at + bl.hit.length));
     $('z-note').textContent = bl.hit.toLowerCase() !== bl.base.toLowerCase() ? '選項是原形，原句裡的字有詞形變化。' : '';
-    $('z-opts').innerHTML = q.opts.map(function (o, i) { return '<button class="opt" data-i="' + i + '"><small>' + (i + 1) + '</small>' + esc(o) + '</button>'; }).join('');
+    $('z-opts').innerHTML = q.opts.map(function (o, i) { return '<button class="opt" data-i="' + i + '"><small>' + (i + 1) + '</small><span class="ow">' + esc(o) +
+      '<span class="om" hidden>' + esc(q.defs[o] || '') + '</span></span></button>'; }).join('');
     $('z-fb').hidden = true; $('z-next').hidden = true;
     var card = $('z-card'); card.classList.remove('flip'); void card.offsetWidth; card.classList.add('flip');
   }
@@ -365,6 +367,7 @@
     if (ok) zRight++; else zWrong.push(q.w);
     [].forEach.call($('z-opts').children, function (b, j) {
       b.disabled = true;
+      b.querySelector('.om').hidden = false;   // 作答後每個選項都顯示中文意思
       if (q.opts[j] === q.bl.base) b.classList.add('right'); else if (j === i) b.classList.add('wrong');
     });
     $('z-res').textContent = ok ? '答對了！' : '答案是 ' + q.bl.base + '';
